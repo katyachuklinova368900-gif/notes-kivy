@@ -1,0 +1,155 @@
+<MainWindow>:
+    orientation: 'vertical'
+    md_bg_color: app.theme_cls.bg_light
+
+    # --- ВЕРХНЯЯ ПАНЕЛЬ (только заголовок) ---
+    MDTopAppBar:
+        title: "Моя́ помета́"
+        elevation: 4
+        md_bg_color: app.theme_cls.primary_color
+        specific_text_color: 1, 1, 1, 1
+
+    # --- КОНТЕНТ ---
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(16)
+
+        # --- ПОЛЕ ВВОДА С КНОПКОЙ ---
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            spacing: dp(8)
+            md_bg_color: 1, 1, 1, 1
+            radius: [dp(12), dp(12), dp(12), dp(12)]
+            padding: dp(8), 0, dp(8), 0
+            elevation: 2
+
+            MDTextField:
+                id: note_input
+                hint_text: 'Что́ потре́бно сотвори́ти?'
+                mode: 'rectangle'
+                fill_color_normal: 1, 1, 1, 0
+                line_color_focus: app.theme_cls.primary_color
+                on_text_validate: app.addNote()
+
+            MDIconButton:
+                icon: 'plus-circle'
+                theme_icon_color: 'Custom'
+                icon_color: app.theme_cls.primary_color
+                icon_size: dp(32)
+                pos_hint: {'center_y': 0.5}
+                on_release: app.addNote()
+
+        # --- СПИСКИ ---
+        ScrollView:
+            do_scroll_x: False
+            MDBoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(20)
+
+                # ===== БЛОК: НУЖНО СДЕЛАТЬ =====
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(8)
+
+                    MDLabel:
+                        id: lb_todo
+                        text: 'Потре́бно сотвори́ти'
+                        font_size: dp(12)
+                        bold: True
+                        theme_text_color: 'Custom'
+                        text_color: app.theme_cls.primary_color
+                        halign: 'left'
+                        size_hint_y: None
+                        height: dp(20)
+
+                    MDList:
+                        id: search_res
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+
+                # ===== БЛОК: УЖЕ СДЕЛАНО =====
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(8)
+
+                    MDLabel:
+                        id: lb_done
+                        text: 'Уже́ соверши́ся'
+                        font_size: dp(12)
+                        bold: True
+                        theme_text_color: 'Custom'
+                        text_color: app.theme_cls.primary_color
+                        halign: 'left'
+                        size_hint_y: None
+                        height: dp(20)
+
+                    MDList:
+                        id: search_res1
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+
+# ============================================================
+# ПРАВИЛА ДЛЯ ЭЛЕМЕНТОВ СПИСКА (КАРТОЧКИ)
+# ============================================================
+
+<ListItemWithCheckbox>:
+    _no_ripple_effect: True
+    md_bg_color: 1, 1, 1, 1
+    elevation: 2
+    radius: [dp(10), dp(10), dp(10), dp(10)]
+    size_hint_y: None
+    height: dp(60)
+    padding: dp(8)
+    
+    on_release: root.show_edit_dialog()
+    
+    IconRightWidget:
+        icon: 'delete-outline'
+        theme_icon_color: 'Custom'
+        icon_color: app.theme_cls.accent_color
+        icon_size: dp(22)
+        on_release:
+            root.delNote(root.noteId)
+            
+    LeftCheckbox:
+        active: root.done
+        theme_icon_color: 'Custom'
+        icon_color: app.theme_cls.primary_color
+        on_active:
+            root.changeType(root.noteId, root.done)
+
+<ListItemWithCheckbox1>:
+    _no_ripple_effect: True
+    md_bg_color: 0.95, 0.95, 0.95, 1
+    elevation: 1
+    radius: [dp(10), dp(10), dp(10), dp(10)]
+    size_hint_y: None
+    height: dp(60)
+    padding: dp(8)
+    
+    on_release: root.show_edit_dialog()
+    
+    IconRightWidget:
+        icon: 'delete-outline'
+        theme_icon_color: 'Custom'
+        icon_color: app.theme_cls.accent_color
+        icon_size: dp(22)
+        on_release:
+            root.delNote(root.noteId)
+            
+    LeftCheckbox:
+        active: True
+        theme_icon_color: 'Custom'
+        icon_color: app.theme_cls.primary_color
+        on_active:
+            root.changeType(root.noteId, root.done)
